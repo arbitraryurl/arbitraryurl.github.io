@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://arbitraryurl.net/pages/amp.html">
+    <link rel="icon" href="../favicon.ico">
     <link rel="stylesheet" href="../styles/style.css">
-    <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico">
+    <script src="../scripts/main.js" defer></script>
     <title>L94 Headphone Amp — Daniel Vadasz</title>
     <meta name="description" content="Low noise, high current opamp based headphone amplifier. Powered by a true split supply. Custom PCB.">
     <meta property="og:type" content="website">
@@ -19,37 +21,38 @@
     <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+    <header class="header" id="head">
+        <nav class="site-nav" aria-label="Site">
+            <a href="about.html">[About]</a>&nbsp;&nbsp;<a href="../index.html">[Home]</a>
+        </nav>
+    </header>
 
-<div class="container">
-    <div class="header" id ="head">
-        <p2>
-            <a href = "about.html">[About]</a>&nbsp;&nbsp;<a href = "../index.html">[Home]</a>
-        </p2>
-    </div>
-    <div class="proj_body" id = "proj_body_mobile">
-        <div class="sidebar"></div>
-        <div class="content" id = "proj_content">
-            <div class = "bodyImage">
-                <img src="../images/amp/amp.jpg" width="1920" height="1235" alt="The L94 headphone amp: a green circuit board in an open aluminium case, held in a hand">
-            </div>     
-            <div class = "bodyImage">
-                <img src="../images/amp/board.png" width="1057" height="654" loading="lazy" alt="EAGLE PCB layout of the amplifier board">
-            </div>   
+    <main class="project">
+        <div class="photos">
+            <picture>
+                <source type="image/avif" srcset="../images/amp/amp-1080.avif 1080w, ../images/amp/amp-1920.avif 1920w" sizes="(max-width: 799px) calc(100vw - 40px), calc(50vw - 40px)">
+                <img src="../images/amp/amp.jpg" width="1920" height="1235" fetchpriority="high" alt="The L94 headphone amp: a green circuit board in an open aluminium case, held in a hand">
+            </picture>
+            <picture>
+                <source type="image/avif" srcset="../images/amp/board-1057.avif">
+                <img src="../images/amp/board.png" width="1057" height="654" alt="EAGLE PCB layout of the amplifier board">
+            </picture>
         </div>
-        <div class="text" id = "text_module">
-            <i>L94 Headphone Amp</i><br>
-            2021<br>
-            <br>
-            Low noise, high current opamp based headphone amplifier.<br>
-            Powered by a true split supply. Custom PCB.<br><br>
 
-            EAGLE <a href = "../files/AMP.brd" style="color:#ff0000">board layout</a>, <a href = "../files/AMP.sch" style="color:#ff0000">schematic</a>, and <a href = "../files/libraries.zip" style="color:#ff0000">libraries</a> available for creative commons use.<br>
-            The pcb layout features "star grounding" to reduce noise caused by ground loops. 
+        <div class="text">
+            <h1>L94 Headphone Amp</h1>
+            <p>2021</p>
+            <p>
+                Low noise, high current opamp based headphone amplifier.<br>
+                Powered by a true split supply. Custom PCB.
+            </p>
+            <p>
+                The pcb layout features "star grounding" to reduce noise caused by ground loops.
+            </p>
+            <p>© 2021 Daniel Vadasz. EAGLE <a href="../files/AMP.brd">board layout</a> and <a href="../files/AMP.sch">schematic</a>, licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Library parts from SnapEDA, Ultra Librarian and others keep their own terms.</p>
         </div>
-    </div>
-</div>
+    </main>
 
-<script src="../scripts/main.js"></script>
+    <footer class="footer"><a href="privacy.html">[Privacy]</a></footer>
 </body>
-
 </html>

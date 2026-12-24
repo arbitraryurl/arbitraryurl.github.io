@@ -1,93 +1,310 @@
 /* style.css */
+
+:root {
+    --red: #ed0b0b; /* links, hover and the active sea state */
+    --bar: 34px;    /* height of the header: one line of text and its padding */
+}
+
 html {
-    font-size: 12px; /* px means "pixels": the base font size is now 10 pixels high  */
-    font-family: "Open Sans", sans-serif; /* this should be the rest of the output you got from Google fonts */
-    background-color: #FFFFFF;
-    -webkit-font-smoothing: subpixel-antialiased;
-}
-
-::-webkit-scrollbar {
-    width: 0px;
-    background: transparent; /* make scrollbar transparent */
-}
-
-body {
-    font-family: Arial, sans-serif;
+    font-size: 75%; /* 12px, unless the visitor has chosen their own text size */
     background-color: #ffffff;
+    scrollbar-width: none; /* pages scroll, but don't show a scrollbar */
+    scroll-padding-top: var(--bar); /* keep focused links clear of the header */
+}
+
+/* The same for Safari before 18.2. */
+html::-webkit-scrollbar {
+    display: none;
+}
+
+/* Every page is a header and a <main> that fills the rest of the window. The
+   page itself does the scrolling, so keys, printing and phone toolbars all
+   behave; nothing inside it should scroll on its own. */
+body {
+    display: flex;
+    flex-direction: column;
+    position: relative; /* so the footer can sit at the very end of the page */
+    min-height: 100vh;
+    min-height: 100dvh;
     margin: 0;
-    padding: 0;
-    /* border:solid; */
-    overflow:hidden;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+h1,
+h2 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
 }
 
 a {
-    text-decoration:none;
-    color:#000000;
- }
-
-a:visited {
-    color:#000000;
+    color: inherit;
+    text-decoration: none;
 }
 
-
-
-
-
-.container {
-    height: 100vh;
-    width: 100vw;
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
-  }
-
-.proj_body {
-    display: grid;
-    grid-template-columns: 12.5vw 50vw 37.5vw;
-    max-height: 100vh;
-    overflow: scroll;
+.text a,
+.legal a,
+.ds a {
+    color: var(--red);
 }
 
-.content {
-    display:grid;
-    overflow-y: scroll;
+/* Read out by screen readers, but not shown. */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Header */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background-color: #ffffff;
+}
+
+/* [About] [Home] hold the right-hand end by themselves, so they don't jump
+   there when main.js adds prev / random / next on the left. */
+.site-nav {
+    margin-left: auto;
+}
+
+/* Footer: one small link at the bottom left of every page. It sits in space the
+   pages leave empty anyway, so it takes up no room of its own. */
+.footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 10px 10px 12px;
+    font-size: calc(10rem / 12);
+}
+
+/* Hover: every link and tile lights up on its own, in the site's red, and
+   [random] also lights the tile it's currently pointing at (.lit, from
+   main.js). Only on devices that really hover, so nothing stays red after a
+   tap on a phone. */
+@media (hover: hover) {
+    .header a:hover,
+    .footer a:hover,
+    .image-grid a:hover,
+    .image-grid a.lit,
+    .text a:hover,
+    .legal a:hover,
+    .ds a:hover,
+    .video:hover span {
+        background-color: var(--red);
+        color: #ffffff;
+    }
+}
+
+/* Home page: the works as a grid of tiles. The tracks are a fixed size, and a
+   tile's image shrinks if its caption needs the room. */
+.image-grid {
+    display: grid;
+    box-sizing: border-box;
+    grid-template-columns: repeat(4, 9vw);
+    grid-auto-rows: 9vw;
+    gap: 3vw 4vw;
+    justify-content: center;
+    padding: 8vh 0 max(5vh, 60px);
+}
+
+.image-grid a {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    max-height: 100%;
+}
+
+.image-item {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+/* Lets the image itself take part in the tile's column, not its wrapper. */
+.image-item picture {
+    display: contents;
+}
+
+.image-item img {
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    object-fit: contain;
+    background-color: #ffffff;
+}
+
+.year {
+    padding-top: 10px;
+    font-weight: bold;
+}
+
+.title {
+    font-style: italic;
+}
+
+@media screen and (max-width: 1199.98px) {
+    .image-grid {
+        grid-template-columns: repeat(3, 13.33vw);
+        grid-auto-rows: 13.33vw;
+        gap: 4vw 5vw;
+    }
+}
+
+@media screen and (max-width: 799.98px) {
+    .image-grid {
+        grid-template-columns: repeat(2, 33vw);
+        grid-auto-rows: 33vw;
+        gap: 10vw;
+        padding: 5vh 0 100px; /* room to scroll the last row clear of the waves control */
+    }
+}
+
+/* Project pages: photos in the middle, text on the right. */
+.project {
+    display: grid;
+    grid-template-columns: 12.5% 50% 37.5%;
+    align-items: start;
+}
+
+.photos {
+    grid-column: 2;
+    display: grid;
+    gap: 53px;
     padding: 20px;
-    grid-row-gap: 50px;
-    scrollbar-width: none;
-
 }
 
-.text{
-    padding-bottom: 0px;
-    padding-left: 0px;
+.photos picture,
+.photos img {
+    display: block;
+}
 
-    font-size: 11px;
-    padding-top: 20px;
+.photos img {
+    max-width: 100%;
+    height: auto;
+}
 
-    padding-right: 10vw;
-
+/* The text stays put while the photos scroll past. It's held by its bottom edge
+   and is at least as tall as the window, so a short text sits at the top, and
+   one taller than the window scrolls along until its last line is showing. */
+.text {
+    position: sticky;
+    bottom: 0;
+    grid-column: 3;
+    align-self: end;
+    box-sizing: border-box;
+    min-height: calc(100vh - var(--bar));
+    min-height: calc(100dvh - var(--bar));
+    padding: 20px 10vw 20px 0;
+    font-size: calc(11rem / 12);
     line-height: 1.5;
-
+    overflow-wrap: anywhere;
 }
 
-/* About and 404 pages: the content sits in the middle of the space below the header.
-   Auto margins (rather than align/justify: center) keep it scrollable from
-   the top if it's ever taller than the screen. */
+.text h1,
+.legal h1 {
+    font-style: italic;
+}
+
+.text p,
+.legal p {
+    margin: 0 0 1.5em;
+}
+
+/* One column on phones: photos first, then the text. */
+@media screen and (max-width: 799.98px) {
+    .project {
+        display: block;
+    }
+
+    .text {
+        position: static;
+        min-height: 0;
+        padding: 20px 10vw 7.5vh 20px;
+        font-size: calc(14rem / 12);
+    }
+}
+
+/* Videos start as a still with a play label. main.js swaps in the Vimeo player,
+   at the same size, once it's clicked. */
+.video {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+
+a.video {
+    display: grid;
+    place-items: center;
+}
+
+/* Behind the label, which is left alone in the middle of the grid. */
+.video picture {
+    position: absolute;
+    inset: 0;
+}
+
+.video img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.video span {
+    position: relative;
+    padding: 4px 6px;
+    background-color: #ffffff;
+}
+
+/* About, privacy and 404 pages: the content sits in the middle of the space
+   below the header, and the page scrolls if it's taller than the window. */
 .about {
     display: flex;
-    min-height: 0;
-    overflow-y: auto;
     padding: 20px 20px 60px;
-    scrollbar-width: none;
 }
 
 .about > * {
     margin: auto;
 }
 
-.notfound {
-    font-size: 11px;
+.notfound,
+.legal {
+    font-size: calc(11rem / 12);
     line-height: 1.5;
+}
+
+/* The privacy page: a column of text, as wide as on the project pages. */
+.legal {
+    max-width: 40em;
+    overflow-wrap: anywhere;
+}
+
+.legal h2 {
+    font-weight: bold;
+}
+
+@media screen and (max-width: 799.98px) {
+    .legal {
+        font-size: calc(14rem / 12);
+    }
+
+    .footer {
+        font-size: 1rem;
+    }
 }
 
 /* The About page is an IC datasheet: part-number header, DIP-8 pinout with
@@ -95,8 +312,12 @@ a:visited {
 .ds {
     width: 100%;
     max-width: 640px;
-    font-size: 11px;
+    font-size: calc(11rem / 12);
     line-height: 1.5;
+}
+
+.ds h1 {
+    font-weight: bold;
 }
 
 .ds-top {
@@ -109,7 +330,7 @@ a:visited {
 
 .ds-doc {
     text-align: right;
-    font-size: 10px;
+    font-size: calc(10rem / 12);
 }
 
 .ds table {
@@ -162,12 +383,12 @@ a:visited {
 
 /* Pins and their rows light up together, in the site's hover red. */
 .pin.hot line {
-    stroke: #ee0b0b;
+    stroke: var(--red);
     stroke-width: 3;
 }
 
 .ds svg .pin.hot text {
-    fill: #ee0b0b;
+    fill: var(--red);
 }
 
 .pins tr[data-pin] {
@@ -175,7 +396,7 @@ a:visited {
 }
 
 .pins tr.hot, .pins tr.hot a {
-    background-color: #ee0b0b;
+    background-color: var(--red);
     color: #ffffff;
 }
 
@@ -185,7 +406,7 @@ a:visited {
     border-top: 1px solid #000000;
     margin-top: 22px;
     padding-top: 4px;
-    font-size: 10px;
+    font-size: calc(10rem / 12);
 }
 
 @media (max-width: 700px) {
@@ -205,191 +426,25 @@ a:visited {
     }
 }
 
-  
-/* .sidebar {
-    border-right: 1px solid lightgrey;
-} */
-  
-.footer {
-    border-top: 1px solid lightgrey;
-}
-
-.bodyImage img{
-    max-width: 100%;
-    height:auto;
-    object-fit: cover;
-}
-
-h1 {
-    color: #333;
-    font-size: 12px;
-    text-align: left;
-}
-
-h2 {
-    color: #333;
-    font-size: 12px;
-    text-align: right;
-}
-
-/* p1 {
-    color: #9e9e9e;
-} */
-
-.header{   
-    background-color: #ffffff;
-    color: #fff;
-    padding: 10px;
-    display: flex;  
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    /* border-bottom: 1px solid lightgrey; */
-    color:#000000;
-}
-
-.header p1 {
-    color: #000000;
-    font-size: 12px;
-    text-align: left;
-
-}
-
-.header p2 {
-    color: #ee0b0b;
-    font-size: 12px;
-    text-align: right;
-
-}
-
-/* Hover: every link and tile lights up on its own, in the site's red, and
-   [random] also lights the tile it's currently pointing at (.lit, from
-   main.js). Only on devices that really hover, so nothing stays red after a
-   tap on a phone. */
-@media (hover: hover) {
-    .header a:hover,
-    .image-grid a:hover,
-    .image-grid a.lit {
-        background-color: #ee0b0b;
-        color: #ffffff;
-    }
-}
-
-
-.grid-container{
-    overflow:scroll;
-    height: calc(100vh - 50px) ;
-}
-
-  
-.image-grid {
-    /* background-color: #ffffff;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-content: flex-start;
-    gap: 25px; 
-    padding: 50px 15%; */
-
-    display: grid;
-    padding-top:10vh;
-    grid-template-columns: 8vw 8vw 8vw 8vw;
-    grid-template-rows: 10vw 10vw 10vw;
-    /* margin-left: 27vw; */
-    grid-gap: 3vw;
-    justify-content: center;
-    padding-bottom: 5vh;
-    /* border:solid; */
-    /* max-height:100%; */
-
-
-}
-
-
-.image-item {
-    /* width: 300px; */
-    /* border: solid; */
-    /* flex: 0 0 calc(20% - 10px);  */
-    /* flex-basis: calc(10% - 10px); */
-    /* flex: 0 0 50px; */
-    
-    /* box-shadow: 0 2px 4px black; */
-    /* box-shadow: none; */
-    justify-self: center;
-    display: flex;
-    flex-direction: column;
-    /* align-items: center;  */
-    /* justify-content: space-between;  */
-    /* padding: 10px; */
-    /* border:solid; */
-    
-    
-}
-
-.image-grid a{
-    display:flex;
-    flex-shrink:1;
-    /* object-fit: contain; */
-    width: 100%;
-    max-height: 100%;
-    /* border:dotted; */
-    min-width:0;
-    
-}
-
-.image-item img {
-    background-color:#ffffff;
-    /* box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); */
-    max-width: 100%;
-    width: 100%;
-    min-width: 0;
-    min-height: 0;
-    
-    /* max-height: 200px; */
-    object-fit: contain;
-    min-width: 0;
-    /* border:dashed; */
-}
-
-.image-item p1 {
-    margin: 0;
-    padding-top: 10px;
-    text-align: center;
-    /* color: #000000; */
-    font-size: 12px;
-    min-width: 0;
-    /* border:dashed; */
-}
-
-.image-item p2 {
-    margin: 0;
-    /* padding: 0px 10px 0px 10px; */
-    text-align: center;
-    /* color: #c8c8c8; */
-    font-size: 12px;
-    font-style: italic;
-    min-width: 0;
-}
-
 /* Simulation menu — bottom-right, styled with brackets to match the
-   [About] / [Home] nav and the [ g / t / ... ] letter nav. */
+   [About] / [Home] nav and the [ g / t / ... ] letter nav. The white behind it
+   keeps it readable where a tile passes underneath. */
 .sim-control {
     position: fixed;
     bottom: 12px;
     right: 14px;
     z-index: 1000;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    color: #000000;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px #ffffff;
     text-align: right;
     user-select: none;
     -webkit-user-select: none;
 }
 
-/* On phones the page itself never scrolls, so the browser's bars never tuck
-   away, and some Android browsers measure `bottom` from behind their bottom
-   toolbar. Measure down from the top by the dynamic viewport height instead —
-   the space actually showing between the bars — then lift the control by its
-   own height, so it still grows upward when the wave-state row appears. */
+/* Some Android browsers measure `bottom` from behind their bottom toolbar while
+   it's showing. Measure down from the top by the dynamic viewport height
+   instead — the space actually showing between the bars — then lift the control
+   by its own height, so it still grows upward when the wave-state row appears. */
 @supports (height: 100dvh) {
     .sim-control {
         bottom: auto;
@@ -418,12 +473,12 @@ h2 {
 
 .sim-control input:checked ~ .sim-box::after {
     content: "[×]";
-    color: #ee0b0b;
+    color: var(--red);
 }
 
 /* The checkbox itself is invisible, so show keyboard focus on the [ ]. */
 .sim-control input:focus-visible ~ .sim-box::after {
-    outline: 1px dotted #ee0b0b;
+    outline: 1px dotted var(--red);
     outline-offset: 2px;
 }
 
@@ -437,17 +492,25 @@ h2 {
     display: block;
 }
 
-.wave-states a {
-    color: #000000;
+.wave-states button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
     cursor: pointer;
 }
 
-.wave-states a:hover {
-    color: #ee0b0b;
+.wave-states button:hover {
+    color: var(--red);
 }
 
-.wave-states a.active {
-    color: #ee0b0b;
+/* Underlined as well as red, so the choice doesn't rest on colour alone. */
+.wave-states button[aria-pressed="true"] {
+    color: var(--red);
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
 /* On touch the 12px text is far smaller than a fingertip. Pad the hit areas
@@ -463,17 +526,51 @@ h2 {
         margin-top: 20px;
     }
 
-    .wave-states a {
-        display: inline-block;
+    .wave-states button {
         padding: 10px 6px 12px;
         margin: -10px -6px -12px;
     }
 
-    /* Header links: the vertical padding fills the header's own 10px padding
-       (it doesn't change the line height), so each link is as tall as the
-       header; the side padding is cancelled by the margins. */
-    .header a {
+    /* Header and footer links: the vertical padding fills the bar's own 10px
+       padding (it doesn't change the line height), so each link is as tall as
+       the bar; the side padding is cancelled by the margins. */
+    .header a,
+    .footer a {
         padding: 10px 4px;
         margin: 0 -4px;
+    }
+}
+
+/* On paper: the same two columns, with nothing cut off or pinned, and no
+   controls. */
+@media print {
+    .header,
+    .footer,
+    .sim-control,
+    .video span {
+        display: none;
+    }
+
+    .project {
+        grid-template-columns: 4fr 3fr;
+        gap: 20px;
+    }
+
+    .photos {
+        grid-column: 1;
+        gap: 20px;
+        padding: 0;
+    }
+
+    .photos > * {
+        break-inside: avoid;
+    }
+
+    .text {
+        position: static;
+        grid-column: 2;
+        align-self: start;
+        min-height: 0;
+        padding: 0;
     }
 }

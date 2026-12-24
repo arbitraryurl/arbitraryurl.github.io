@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://arbitraryurl.net/">
+    <link rel="icon" href="favicon.ico">
     <link rel="stylesheet" href="styles/style.css">
-    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+    <script src="scripts/main.js" defer></script>
+    <script src="scripts/ocean.js" defer></script>
     <meta name="description" content="Daniel Vadasz — new media and analog circuit artist. Selected works 2020–2024.">
     <title>Daniel Vadasz</title>
     <meta property="og:type" content="website">
@@ -19,74 +22,95 @@
     <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-    <div class="header" id = "head">
-        <p2>
-            <a href = "pages/about.html">[About]</a>&nbsp;&nbsp;<a href = "index.html">[Home]</a>
-        </p2>
-    </div>
-    <div class = "grid-container" id = "grid">
-        <div class="image-grid" id="test">
-            <a href = "pages/grassland.html"><div class="image-item">
-                <img src="thumbnails/grassland.jpg" alt="Remanence of a Grassland">
-                <p1><b>2024</b></p1>
-                <p2>Remanence of a Grassland</p2>
-            </div></a>
-            <a href = "pages/teeth.html"><div class="image-item">
-                <img src="thumbnails/teeth.jpg" alt="I Often Dream Of My Teeth Falling Out">
-                <p1><b>2024</b></p1>
-                <p2>I Often Dream Of My Teeth Falling Out</p2>
-            </div></a>
-            <a href = "pages/pollen.html"><div class="image-item">
-                <img src="thumbnails/pollen.jpg" alt="Electrostatic Pollen">
-                <p1><b>2023</b></p1>
-                <p2>Electrostatic Pollen</p2>
-            </div></a>
-            <a href = "pages/decay.html"><div class="image-item">
-                <img src="thumbnails/decay.jpg" alt="DECAY">
-                <p1><b>2023</b></p1>
-                <p2>DECAY</p2>
-            </div></a>
-            <a href = "pages/rng.html"><div class="image-item">
-                <img src="thumbnails/rng.jpg" alt="43% Random">
-                <p1><b>2022</b></p1>
-                <p2>43% Random</p2>
-            </div></a>
-            <a href = "pages/stop.html"><div class="image-item">
-                <img src="thumbnails/stop.jpg" alt="I Can't Stop">
-                <p1><b>2022</b></p1>
-                <p2>I Can't Stop</p2>
-            </div></a>
-            <a href = "pages/amp.html"><div class="image-item">
-                <img src="thumbnails/amp.jpg" alt="L94 Headphone Amp">
-                <p1><b>2021</b></p1>
-                <p2>L94 Headphone Amp</p2>
-            </div></a>
+    <header class="header" id="head">
+        <nav class="site-nav" aria-label="Site">
+            <a href="pages/about.html">[About]</a>&nbsp;&nbsp;<a href="index.html" aria-current="page">[Home]</a>
+        </nav>
+    </header>
 
-            <a href = "pages/reason.html"><div class="image-item">
-                <img src="thumbnails/reason.jpg" alt="S. Podophyllum">
-                <p1><b>2020</b></p1>
-                <p2>S. Podophyllum</p2>
+    <main>
+        <h1 class="visually-hidden">Daniel Vadasz: selected works</h1>
+
+        <!-- Newest first. A new work also needs a line in the list at the top of scripts/main.js. -->
+        <div class="image-grid" id="gallery">
+            <a href="pages/grassland.html"><div class="image-item">
+                <picture>
+                    <source type="image/avif" srcset="thumbnails/grassland-400.avif 400w, thumbnails/grassland-600.avif 600w" sizes="(max-width: 799px) 33vw, (max-width: 1199px) 14vw, 9vw">
+                    <img src="thumbnails/grassland.jpg" width="600" height="400" alt="">
+                </picture>
+                <span class="year">2024</span>
+                <span class="title">Remanence of a Grassland</span>
             </div></a>
-            <!-- Add more image items here -->
+            <a href="pages/teeth.html"><div class="image-item">
+                <picture>
+                    <source type="image/avif" srcset="thumbnails/teeth-400.avif 400w, thumbnails/teeth-600.avif 600w" sizes="(max-width: 799px) 33vw, (max-width: 1199px) 14vw, 9vw">
+                    <img src="thumbnails/teeth.jpg" width="600" height="400" alt="">
+                </picture>
+                <span class="year">2024</span>
+                <span class="title">I Often Dream Of My Teeth Falling Out</span>
+            </div></a>
+            <a href="pages/pollen.html"><div class="image-item">
+                <picture>
+                    <source type="image/avif" srcset="thumbnails/pollen-400.avif 400w, thumbnails/pollen-600.avif 600w" sizes="(max-width: 799px) 33vw, (max-width: 1199px) 14vw, 9vw">
+                    <img src="thumbnails/pollen.jpg" width="600" height="400" alt="">
+                </picture>
+                <span class="year">2023</span>
+                <span class="title">Electrostatic Pollen</span>
+            </div></a>
+            <a href="pages/decay.html"><div class="image-item">
+                <picture>
+                    <source type="image/avif" srcset="thumbnails/decay-400.avif 400w, thumbnails/decay-600.avif 600w" sizes="(max-width: 799px) 33vw, (max-width: 1199px) 14vw, 9vw">
+                    <img src="thumbnails/decay.jpg" width="600" height="338" alt="">
+                </picture>
+                <span class="year">2023</span>
+                <span class="title">DECAY</span>
+            </div></a>
+            <a href="pages/rng.html"><div class="image-item">
+                <picture>
+                    <source type="image/avif" srcset="thumbnails/rng-400.avif 400w, thumbnails/rng-600.avif 600w" sizes="(max-width: 799px) 33vw, (max-width: 1199px) 14vw, 9vw">
+                    <img src="thumbnails/rng.jpg" width="600" height="337" alt="">
+                </picture>
+                <span class="year">2022</span>
+                <span class="title">43% Random</span>
+            </div></a>
+            <a href="pages/stop.html"><div class="image-item">
+                <picture>
+                    <source type="image/avif" srcset="thumbnails/stop-400.avif 400w, thumbnails/stop-600.avif 600w" sizes="(max-width: 799px) 33vw, (max-width: 1199px) 14vw, 9vw">
+                    <img src="thumbnails/stop.jpg" width="600" height="400" alt="">
+                </picture>
+                <span class="year">2022</span>
+                <span class="title">I Can't Stop</span>
+            </div></a>
+            <a href="pages/amp.html"><div class="image-item">
+                <picture>
+                    <source type="image/avif" srcset="thumbnails/amp-400.avif 400w, thumbnails/amp-600.avif 600w" sizes="(max-width: 799px) 33vw, (max-width: 1199px) 14vw, 9vw">
+                    <img src="thumbnails/amp.jpg" width="600" height="386" alt="">
+                </picture>
+                <span class="year">2021</span>
+                <span class="title">L94 Headphone Amp</span>
+            </div></a>
+            <a href="pages/reason.html"><div class="image-item">
+                <picture>
+                    <source type="image/avif" srcset="thumbnails/reason-400.avif 400w, thumbnails/reason-600.avif 600w" sizes="(max-width: 799px) 33vw, (max-width: 1199px) 14vw, 9vw">
+                    <img src="thumbnails/reason.jpg" width="600" height="400" alt="">
+                </picture>
+                <span class="year">2020</span>
+                <span class="title">S. Podophyllum</span>
+            </div></a>
         </div>
-    </div>
 
-    <div class="sim-control" id="sim-control">
-        <label class="sim-line">
-            Waves On
-            <input type="checkbox" id="waves-toggle">
-            <span class="sim-box" aria-hidden="true"></span>
-        </label>
-        <div class="wave-states" id="wave-states">
-            [ <a href="#" data-w="calm">calm</a> / <a href="#" data-w="swell" class="active">swell</a> / <a href="#" data-w="storm">storm</a> ]
+        <div class="sim-control" id="sim-control">
+            <label class="sim-line">
+                Waves On
+                <input type="checkbox" id="waves-toggle">
+                <span class="sim-box" aria-hidden="true"></span>
+            </label>
+            <div class="wave-states" id="wave-states" role="group" aria-label="Sea state">
+                [ <button type="button" data-w="calm" aria-pressed="false">calm</button> / <button type="button" data-w="swell" aria-pressed="true">swell</button> / <button type="button" data-w="storm" aria-pressed="false">storm</button> ]
+            </div>
         </div>
-    </div>
+    </main>
 
-<script type="text/javascript">
-    on_index = true;
-</script>
-<script src="scripts/main.js"></script>
-<script src="scripts/ocean.js"></script>
-
+    <footer class="footer"><a href="pages/privacy.html">[Privacy]</a></footer>
 </body>
 </html>

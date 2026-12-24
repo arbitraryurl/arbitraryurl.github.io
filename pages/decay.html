@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://arbitraryurl.net/pages/decay.html">
+    <link rel="icon" href="../favicon.ico">
     <link rel="stylesheet" href="../styles/style.css">
-    <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico">
+    <script src="../scripts/main.js" defer></script>
     <title>DECAY — Daniel Vadasz</title>
     <meta name="description" content="DECAY is an audiovisual experiment dealing with pollution and the environment. The result is a snapshot of one year of pollution.">
     <meta property="og:type" content="website">
@@ -19,46 +21,49 @@
     <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+    <header class="header" id="head">
+        <nav class="site-nav" aria-label="Site">
+            <a href="about.html">[About]</a>&nbsp;&nbsp;<a href="../index.html">[Home]</a>
+        </nav>
+    </header>
 
-<div class="container">
-    <div class="header" id ="head">
-        <p2>
-            <a href = "about.html">[About]</a>&nbsp;&nbsp;<a href = "../index.html">[Home]</a>
-        </p2>
-    </div>
-    <div class="proj_body" id = "proj_body_mobile">
-        <div class="sidebar"></div>
-        <div class="content" id = "proj_content">
-            <div style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/950837486?h=0d8fee7516&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="DECAY"></iframe></div>
-            <div class = "bodyImage">
+    <main class="project">
+        <div class="photos">
+            <a class="video" href="https://player.vimeo.com/video/950837486?h=0d8fee7516&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;dnt=1&amp;autoplay=1">
+                <picture>
+                    <source type="image/avif" srcset="../images/decay/video-1080.avif 1080w, ../images/decay/video-1920.avif 1920w" sizes="(max-width: 799px) calc(100vw - 40px), calc(50vw - 40px)">
+                    <img src="../images/decay/video.jpg" width="1920" height="1080" fetchpriority="high" alt="DECAY (video)">
+                </picture>
+                <span>[play via Vimeo]</span>
+            </a>
+            <picture>
+                <source type="image/avif" srcset="../images/decay/decay1-1080.avif 1080w, ../images/decay/decay1-1920.avif 1920w" sizes="(max-width: 799px) calc(100vw - 40px), calc(50vw - 40px)">
                 <img src="../images/decay/decay1.jpg" width="1920" height="1080" alt="Still from DECAY: forest canopy seen from above, broken into black blocks of compression artifacts">
-            </div>
-            <div class = "bodyImage">
+            </picture>
+            <picture>
+                <source type="image/avif" srcset="../images/decay/decay2-1080.avif 1080w, ../images/decay/decay2-1920.avif 1920w" sizes="(max-width: 799px) calc(100vw - 40px), calc(50vw - 40px)">
                 <img src="../images/decay/decay2.jpg" width="1920" height="1080" loading="lazy" alt="Still from DECAY: the footage corrupted into repeating horizontal bands">
-            </div>     
-            <div class = "bodyImage">
+            </picture>
+            <picture>
+                <source type="image/avif" srcset="../images/decay/decay3-1080.avif 1080w, ../images/decay/decay3-1920.avif 1920w" sizes="(max-width: 799px) calc(100vw - 40px), calc(50vw - 40px)">
                 <img src="../images/decay/decay3.jpg" width="1920" height="1080" loading="lazy" alt="Still from DECAY: dark forest canopy seen from above, lightly corrupted">
-            </div>  
+            </picture>
         </div>
-        <div class="text" id = "text_module">
-            <i>DECAY</i><br>
-            2023<br>
-            Video<br>
-            <br>
-            <i>DECAY</i> is an audiovisual experiment dealing with pollution and the environment. A dataset [1] of air quality recorded in an area of Italy is utilized, which includes measurements for various harsh chemicals such as carbon monoxide and benzene.<br><br>
 
-            The result is a snapshot of one year of pollution. When levels in the dataset are high, the image grows increasingly corrupted and broken, and the sound becomes harsh and agitated. When levels are low, both settle.<br><br>
-
-            Through various image processing tools, the dataset was mapped to drone footage of a forest taken from above. Multiple aspects of the video are modified based on rising or falling levels of pollution. Most notably, the compression artifacts of the video are emphasized corresponding to high levels of pollution. The audio for the video is also generated based on chemical levels in the dataset and is meant to mimic various aspects of the forest.<br><br>
-
-            [1] https://archive.ics.uci.edu/dataset/360/air+quality<br><br>
-            Source video supplied by Dimitar Karanikolov.
-
+        <div class="text">
+            <h1>DECAY</h1>
+            <p>
+                2023<br>
+                Video
+            </p>
+            <p><i>DECAY</i> is an audiovisual experiment dealing with pollution and the environment. A dataset [1] of air quality recorded in an area of Italy is utilized, which includes measurements for various harsh chemicals such as carbon monoxide and benzene.</p>
+            <p>The result is a snapshot of one year of pollution. When levels in the dataset are high, the image grows increasingly corrupted and broken, and the sound becomes harsh and agitated. When levels are low, both settle.</p>
+            <p>Through various image processing tools, the dataset was mapped to drone footage of a forest taken from above. Multiple aspects of the video are modified based on rising or falling levels of pollution. Most notably, the compression artifacts of the video are emphasized corresponding to high levels of pollution. The audio for the video is also generated based on chemical levels in the dataset and is meant to mimic various aspects of the forest.</p>
+            <p>[1] <a href="https://archive.ics.uci.edu/dataset/360/air+quality">https://archive.ics.uci.edu/dataset/360/air+quality</a></p>
+            <p>Source video supplied by Dimitar Karanikolov.</p>
         </div>
-    </div>
-</div>
+    </main>
 
-<script src="../scripts/main.js"></script>
+    <footer class="footer"><a href="privacy.html">[Privacy]</a></footer>
 </body>
-
 </html>

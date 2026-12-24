@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://arbitraryurl.net/pages/teeth.html">
+    <link rel="icon" href="../favicon.ico">
     <link rel="stylesheet" href="../styles/style.css">
-    <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico">
+    <script src="../scripts/main.js" defer></script>
     <title>I Often Dream Of My Teeth Falling Out — Daniel Vadasz</title>
     <meta name="description" content="I Often Dream Of My Teeth Falling Out (2024) is a multimedia sculpture consisting of a small computer and a 1080p, 1.8cm micro-OLED display, which shows a high definition video of my front teeth.">
     <meta property="og:type" content="website">
@@ -19,38 +21,39 @@
     <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+    <header class="header" id="head">
+        <nav class="site-nav" aria-label="Site">
+            <a href="about.html">[About]</a>&nbsp;&nbsp;<a href="../index.html">[Home]</a>
+        </nav>
+    </header>
 
-<div class="container">
-    <div class="header" id ="head">
-        <p2>
-            <a href = "about.html">[About]</a>&nbsp;&nbsp;<a href = "../index.html">[Home]</a>
-        </p2>
-    </div>
-    <div class="proj_body" id = "proj_body_mobile">
-        <div class="sidebar"></div>
-        <div class="content" id = "proj_content">
-            <div class = "bodyImage">
-                <img src="../images/teeth/t1.jpg" width="1920" height="1280" alt="A small computer on a white wall, connected by a ribbon cable to a tiny display below it">
-            </div>
-            <div class = "bodyImage">
-                <img src="../images/teeth/t2.jpg" width="1920" height="1280" loading="lazy" alt="A visitor leans in close to look at the tiny display on the wall">
-            </div>     
-            <div class = "bodyImage">
+    <main class="project">
+        <div class="photos">
+            <picture>
+                <source type="image/avif" srcset="../images/teeth/t1-1080.avif 1080w, ../images/teeth/t1-1920.avif 1920w" sizes="(max-width: 799px) calc(100vw - 40px), calc(50vw - 40px)">
+                <img src="../images/teeth/t1.jpg" width="1920" height="1280" fetchpriority="high" alt="A small computer on a white wall, connected by a ribbon cable to a tiny display below it">
+            </picture>
+            <picture>
+                <source type="image/avif" srcset="../images/teeth/t2-1080.avif 1080w, ../images/teeth/t2-1920.avif 1920w" sizes="(max-width: 799px) calc(100vw - 40px), calc(50vw - 40px)">
+                <img src="../images/teeth/t2.jpg" width="1920" height="1280" alt="A visitor leans in close to look at the tiny display on the wall">
+            </picture>
+            <picture>
+                <source type="image/avif" srcset="../images/teeth/t3-1080.avif 1080w, ../images/teeth/t3-1920.avif 1920w" sizes="(max-width: 799px) calc(100vw - 40px), calc(50vw - 40px)">
                 <img src="../images/teeth/t3.jpg" width="1920" height="1280" loading="lazy" alt="Close-up of the micro-OLED display showing a video of front teeth">
-            </div>  
+            </picture>
         </div>
-        <div class="text" id = "text_module">
-            <i>I Often Dream Of My Teeth Falling Out</i><br>
-            2024<br>
-            Micro-OLED display, computer, cables, PLA, bolts, nuts<br>
-            20 x 20 cm<br>
-            <br>
-            I Often Dream Of My Teeth Falling Out (2024) is a multimedia sculpture consisting of a small computer and a 1080p, 1.8cm micro-OLED display, which shows a high definition video of my front teeth. Due to the extremely high pixel density of the display, as well as its unusually small size, the image appears almost life-like.
-        </div>
-    </div>
-</div>
 
-<script src="../scripts/main.js"></script>
+        <div class="text">
+            <h1>I Often Dream Of My Teeth Falling Out</h1>
+            <p>
+                2024<br>
+                Micro-OLED display, computer, cables, PLA, bolts, nuts<br>
+                20 x 20 cm
+            </p>
+            <p>I Often Dream Of My Teeth Falling Out (2024) is a multimedia sculpture consisting of a small computer and a 1080p, 1.8cm micro-OLED display, which shows a high definition video of my front teeth. Due to the extremely high pixel density of the display, as well as its unusually small size, the image appears almost life-like.</p>
+        </div>
+    </main>
+
+    <footer class="footer"><a href="privacy.html">[Privacy]</a></footer>
 </body>
-
 </html>

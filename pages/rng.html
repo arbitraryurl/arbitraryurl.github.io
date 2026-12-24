@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://arbitraryurl.net/pages/rng.html">
+    <link rel="icon" href="../favicon.ico">
     <link rel="stylesheet" href="../styles/style.css">
-    <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico">
+    <script src="../scripts/main.js" defer></script>
     <title>43% Random — Daniel Vadasz</title>
     <meta name="description" content="I found this toy in a second hand shop. I was curious, how random are these numbers really?">
     <meta property="og:type" content="website">
@@ -19,43 +21,45 @@
     <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+    <header class="header" id="head">
+        <nav class="site-nav" aria-label="Site">
+            <a href="about.html">[About]</a>&nbsp;&nbsp;<a href="../index.html">[Home]</a>
+        </nav>
+    </header>
 
-<div class="container">
-    <div class="header" id ="head">
-        <p2>
-            <a href = "about.html">[About]</a>&nbsp;&nbsp;<a href = "../index.html">[Home]</a>
-        </p2>
-    </div>
-    <div class="proj_body" id = "proj_body_mobile">
-        <div class="sidebar"></div>
-        <div class="content" id = "proj_content">
-            <div class = "bodyImage">
-                <img src="../images/random/rng_close.jpg" width="1924" height="1080" alt="Mosaic of hundreds of yellow numbered tiles">
-            </div>
-            <div class = "bodyImage">
-                <img src="../images/random/rng.jpg" width="1080" height="1620" loading="lazy" alt="The tile mosaic as a tall yellow panel on a white wall">
-            </div>     
-            <div style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/703570032?badge=0&amp;autopause=0&amp;quality_selector=1&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="43% Random"></iframe></div>
+    <main class="project">
+        <div class="photos">
+            <picture>
+                <source type="image/avif" srcset="../images/random/rng_close-1080.avif 1080w, ../images/random/rng_close-1920.avif 1920w" sizes="(max-width: 799px) calc(100vw - 40px), calc(50vw - 40px)">
+                <img src="../images/random/rng_close.jpg" width="1924" height="1080" fetchpriority="high" alt="Mosaic of hundreds of yellow numbered tiles">
+            </picture>
+            <picture>
+                <source type="image/avif" srcset="../images/random/rng-1080.avif">
+                <img src="../images/random/rng.jpg" width="1080" height="1620" alt="The tile mosaic as a tall yellow panel on a white wall">
+            </picture>
+            <a class="video" href="https://player.vimeo.com/video/703570032?badge=0&amp;autopause=0&amp;quality_selector=1&amp;player_id=0&amp;app_id=58479&amp;dnt=1&amp;autoplay=1">
+                <picture>
+                    <source type="image/avif" srcset="../images/random/video-1080.avif 1080w, ../images/random/video-1920.avif 1920w" sizes="(max-width: 799px) calc(100vw - 40px), calc(50vw - 40px)">
+                    <img src="../images/random/video.jpg" width="1920" height="1080" loading="lazy" alt="43% Random (video)">
+                </picture>
+                <span>[play via Vimeo]</span>
+            </a>
         </div>
-        <div class="text" id = "text_module">
-            <i>43% Random</i><br>
-            2022<br>
-            Number toy, DC motor, camera, microcontroller, plastic<br>
-            6 x 10 x 7.5 cm<br>
-            <br>
-            
-I found this toy in a second hand shop. It has a clear plastic shell with small tiles numbered 1-50 on the inside. There is a small "selector column" on the left which can be used to separate a few of the tiles from the rest. Who knows its original purpose, but to me it seems a sort of lottery number picker.<br><br>
 
-I was curious, how random are these numbers really? I built a small testing rig, a DC motor with a hall sensor attached to detect each full rotation. On each spin, a photograph was taken. Using computer vision techniques, the tiles were individually extracted from the selector column of each image. They were then identified using a neural network. In total, 42 kilobits of data was collected.<br><br>
-
-The bitstream was run through the NIST's Statistical Test Suite for Random and Pseudorandom Number Generators. In the end, it was found to be random in 7 of the tests and non-random in 9.<br><br>
-
-What a shame. I really wanted it to be more random. 
+        <div class="text">
+            <h1>43% Random</h1>
+            <p>
+                2022<br>
+                Number toy, DC motor, camera, microcontroller, plastic<br>
+                6 x 10 x 7.5 cm
+            </p>
+            <p>I found this toy in a second hand shop. It has a clear plastic shell with small tiles numbered 1-50 on the inside. There is a small "selector column" on the left which can be used to separate a few of the tiles from the rest. Who knows its original purpose, but to me it seems a sort of lottery number picker.</p>
+            <p>I was curious, how random are these numbers really? I built a small testing rig, a DC motor with a hall sensor attached to detect each full rotation. On each spin, a photograph was taken. Using computer vision techniques, the tiles were individually extracted from the selector column of each image. They were then identified using a neural network. In total, 42 kilobits of data was collected.</p>
+            <p>The bitstream was run through the NIST's Statistical Test Suite for Random and Pseudorandom Number Generators. In the end, it was found to be random in 7 of the tests and non-random in 9.</p>
+            <p>What a shame. I really wanted it to be more random.</p>
         </div>
-    </div>
-</div>
+    </main>
 
-<script src="../scripts/main.js"></script>
+    <footer class="footer"><a href="privacy.html">[Privacy]</a></footer>
 </body>
-
 </html>

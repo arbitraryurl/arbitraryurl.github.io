@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://arbitraryurl.net/pages/pollen.html">
+    <link rel="icon" href="../favicon.ico">
     <link rel="stylesheet" href="../styles/style.css">
-    <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico">
+    <script src="../scripts/main.js" defer></script>
     <title>Electrostatic Pollen — Daniel Vadasz</title>
     <meta name="description" content="Electrostatic Pollen reproduces, or does something like it. Powered by solar cells, a radio transmitter continuously broadcasts the complete genomic sequence of Prunus persica - a peach tree.">
     <meta property="og:type" content="website">
@@ -19,62 +21,55 @@
     <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+    <header class="header" id="head">
+        <nav class="site-nav" aria-label="Site">
+            <a href="about.html">[About]</a>&nbsp;&nbsp;<a href="../index.html">[Home]</a>
+        </nav>
+    </header>
 
-<div class="container">
-    <div class="header" id ="head">
-        <p2>
-            <a href = "about.html">[About]</a>&nbsp;&nbsp;<a href = "../index.html">[Home]</a>
-        </p2>
-    </div>
-    <div class="proj_body" id = "proj_body_mobile">
-        <div class="sidebar"></div>
-        <div class="content" id = "proj_content">
-            <div class = "bodyImage">
-                <img src="../images/pollen/pollen1.jpg" width="1920" height="1280" alt="Electrostatic Pollen on a wooden floor: stones fitted with small solar cells on wire stalks, linked by black cables">
-            </div>
-            <div class = "bodyImage">
-                <img src="../images/pollen/pollen2.jpg" width="1920" height="1280" loading="lazy" alt="Stones, white antenna elements and solar cells spread across a paint-flecked wooden floor">
-            </div>     
-            <div class = "bodyImage">
+    <main class="project">
+        <div class="photos">
+            <picture>
+                <source type="image/avif" srcset="../images/pollen/pollen1-1080.avif 1080w, ../images/pollen/pollen1-1920.avif 1920w" sizes="(max-width: 799px) calc(100vw - 40px), calc(50vw - 40px)">
+                <img src="../images/pollen/pollen1.jpg" width="1920" height="1280" fetchpriority="high" alt="Electrostatic Pollen on a wooden floor: stones fitted with small solar cells on wire stalks, linked by black cables">
+            </picture>
+            <picture>
+                <source type="image/avif" srcset="../images/pollen/pollen2-1080.avif 1080w, ../images/pollen/pollen2-1920.avif 1920w" sizes="(max-width: 799px) calc(100vw - 40px), calc(50vw - 40px)">
+                <img src="../images/pollen/pollen2.jpg" width="1920" height="1280" alt="Stones, white antenna elements and solar cells spread across a paint-flecked wooden floor">
+            </picture>
+            <picture>
+                <source type="image/avif" srcset="../images/pollen/pollen3-1080.avif 1080w, ../images/pollen/pollen3-1920.avif 1920w" sizes="(max-width: 799px) calc(100vw - 40px), calc(50vw - 40px)">
                 <img src="../images/pollen/pollen3.jpg" width="1920" height="1280" loading="lazy" alt="Two stones fitted with white 3D-printed antenna elements and thin steel rods">
-            </div>  
-            <div class = "bodyImage">
+            </picture>
+            <picture>
+                <source type="image/avif" srcset="../images/pollen/pollen4-1080.avif 1080w, ../images/pollen/pollen4-1920.avif 1920w" sizes="(max-width: 799px) calc(100vw - 40px), calc(50vw - 40px)">
                 <img src="../images/pollen/pollen4.jpg" width="1920" height="1280" loading="lazy" alt="Wide view of the stones, antennas and cabling across the floor">
-            </div>  
-            <div class = "bodyImage">
+            </picture>
+            <picture>
+                <source type="image/avif" srcset="../images/pollen/pollen5-1080.avif 1080w, ../images/pollen/pollen5-1920.avif 1920w" sizes="(max-width: 799px) calc(100vw - 40px), calc(50vw - 40px)">
                 <img src="../images/pollen/pollen5.jpg" width="1920" height="1279" loading="lazy" alt="Detail of the microcontroller, radio module and battery lying among the cables">
-            </div>  
+            </picture>
         </div>
-        <div class="text" id = "text_module">
-            <i>Electrostatic Pollen</i><br>
-            2023<br>
-            Solar cells, PLA, steel, epoxy, stones, microcontroller, copper cables, battery<br>
-            Dimensions variable<br>
-            <br>
-            
 
-            <i>Electrostatic Pollen</i> reproduces, or does something like it. Powered by solar cells, a radio transmitter continuously broadcasts the complete genomic sequence of Prunus persica - a peach tree. This process of transmission will carry on indefinitely, as long as the electronics are intact.<br><br>
-
-            - - -<br><br>
-
-            Walk through the forest on a bright summer day, and you will find yourself steeped in shadows. The plants there are in a delicate yet fatal competition, an unending battle for access to energy. Those that find it will remain, and those that do not will perish in the dark. <br><br>
-
-            These organisms are chemical refineries. They produce tall trunks and spread their leaves over vast areas for a single purpose - to turn light into usable energy. And if luck would have it, they may save up enough of this energy to create the seeds of their next generation.<br><br>
-
-            This way of being is totally foreign to us. We have different senses, different mechanisms, even different cells. We live over different spans of time and fight the battle of existence in totally different ways. Yet somehow we can empathize with their struggle, and we often find beauty in their approach.<br><br>
-
-            What, then, is the essence of a living thing? Is it what it is made of? The form it takes? Or maybe the function it performs? If we follow the path of complexity down from an animal to an atom, where do we draw the line between living and dead? <br><br>
-
-            <i>Electrostatic Pollen</i> is a sort of totally artificial plant, a system that converts energy from the sun into the proliferation of genes. It is a surrogate host for the genetic material of the common peach tree - Prunus persica. The data of this tree’s nucleotide (DNA) sequence is encoded to a binary stream before being repeated by a radio at 433 MHz. Limited in its transmission rate, the system sends a full copy only once each year. As an electromagnetic wave, the tree’s genetic code travels into the atmosphere and theoretically beyond, stored indefinitely as a transmission in the void of space.<br><br>
-
-            The system runs via an RFM69HCW transceiver module, a microprocessor, solar cells, and a lithium-ion battery to smooth out power delivery. The antenna design is influenced by genetic optimization performed in 4nec2. The genome sequence of Prunus persica was obtained from the International Peach Genome Initiative [1] via genomevolution.org.<br><br>
-
-            [1] The International Peach Genome Initiative (2013). The high-quality draft genome of peach (Prunus persica) identifies unique patterns of genetic diversity, domestication and genome evolution. Nat Genet 45, 487-494 (2013) doi:10.1038/ng.2586
+        <div class="text">
+            <h1>Electrostatic Pollen</h1>
+            <p>
+                2023<br>
+                Solar cells, PLA, steel, epoxy, stones, microcontroller, copper cables, battery<br>
+                Dimensions variable
+            </p>
+            <p><i>Electrostatic Pollen</i> reproduces, or does something like it. Powered by solar cells, a radio transmitter continuously broadcasts the complete genomic sequence of Prunus persica - a peach tree. This process of transmission will carry on indefinitely, as long as the electronics are intact.</p>
+            <p>- - -</p>
+            <p>Walk through the forest on a bright summer day, and you will find yourself steeped in shadows. The plants there are in a delicate yet fatal competition, an unending battle for access to energy. Those that find it will remain, and those that do not will perish in the dark.</p>
+            <p>These organisms are chemical refineries. They produce tall trunks and spread their leaves over vast areas for a single purpose - to turn light into usable energy. And if luck would have it, they may save up enough of this energy to create the seeds of their next generation.</p>
+            <p>This way of being is totally foreign to us. We have different senses, different mechanisms, even different cells. We live over different spans of time and fight the battle of existence in totally different ways. Yet somehow we can empathize with their struggle, and we often find beauty in their approach.</p>
+            <p>What, then, is the essence of a living thing? Is it what it is made of? The form it takes? Or maybe the function it performs? If we follow the path of complexity down from an animal to an atom, where do we draw the line between living and dead?</p>
+            <p><i>Electrostatic Pollen</i> is a sort of totally artificial plant, a system that converts energy from the sun into the proliferation of genes. It is a surrogate host for the genetic material of the common peach tree - Prunus persica. The data of this tree’s nucleotide (DNA) sequence is encoded to a binary stream before being repeated by a radio at 433 MHz. Limited in its transmission rate, the system sends a full copy only once each year. As an electromagnetic wave, the tree’s genetic code travels into the atmosphere and theoretically beyond, stored indefinitely as a transmission in the void of space.</p>
+            <p>The system runs via an RFM69HCW transceiver module, a microprocessor, solar cells, and a lithium-ion battery to smooth out power delivery. The antenna design is influenced by genetic optimization performed in 4nec2. The genome sequence of Prunus persica was obtained from the International Peach Genome Initiative [1] via genomevolution.org.</p>
+            <p>[1] The International Peach Genome Initiative (2013). The high-quality draft genome of peach (Prunus persica) identifies unique patterns of genetic diversity, domestication and genome evolution. Nat Genet 45, 487-494 (2013) <a href="https://doi.org/10.1038/ng.2586">doi:10.1038/ng.2586</a></p>
         </div>
-    </div>
-</div>
+    </main>
 
-<script src="../scripts/main.js"></script>
+    <footer class="footer"><a href="privacy.html">[Privacy]</a></footer>
 </body>
-
 </html>

@@ -13,8 +13,8 @@
 //
 // Two modes, picked per run: with a mouse, and the whole gallery on screen,
 // the tiles detach and roam the viewport; on touch (or in a window too short
-// for the gallery) they stay in flow and only transform, so the gallery goes
-// on scrolling under them. See the environment block below.
+// for the gallery) they stay in flow and only transform, so the page goes on
+// scrolling under them. See the environment block below.
 (function () {
     const toggle = document.getElementById('waves-toggle');
     if (!toggle) return; // only present on the landing page
@@ -148,15 +148,15 @@
 
     // --- environment --------------------------------------------------------
     // The field above assumes a viewport that doesn't scroll: tiles detach to
-    // position:fixed and ride a wave in screen space. On touch the gallery is
-    // itself the scrolling element (#grid), so detaching the tiles empties it —
-    // the page freezes, anything below the fold stays pinned off-screen for
-    // good, and every swipe completes as a tap on a link. There the tiles stay
-    // in flow and move by transform alone, so layout and native scrolling
-    // survive untouched, and the field runs in the gallery's own layout space
-    // rather than the viewport's so scrolling doesn't drag the waves along. A
-    // desktop window too short for the gallery has the same problem, and gets
-    // the same treatment.
+    // position:fixed and ride a wave in screen space. On touch the page scrolls
+    // to reach the rest of the gallery, so detaching the tiles empties it — the
+    // page freezes, anything below the fold stays pinned off-screen for good,
+    // and every swipe completes as a tap on a link. There the tiles stay in flow
+    // and move by transform alone, so layout and native scrolling survive
+    // untouched, and the field runs in the page's own layout space rather than
+    // the viewport's so scrolling doesn't drag the waves along. A desktop window
+    // too short for the gallery has the same problem, and gets the same
+    // treatment.
     const touchMQ = window.matchMedia('(pointer: coarse), (max-width: 799px)');
 
     // How hard the water can push depends on the clear space the layout leaves
@@ -189,16 +189,19 @@
     let lastT = 0;
     let clock = 0;              // s of simulated time; advances by clamped dt, never jumps
     let inFlow = false;         // this run leaves the tiles in flow
-    let scroller = null;        // #grid — what scrolls when the gallery is taller than the screen
-    let gridEl = null;          // #test — clipped while in flow, see place()
-    let prevGridOverflow = '';
+    const scroller = document.scrollingElement;   // the page, which scrolls when the gallery is taller than the screen
+    let gridEl = null;          // #gallery — clipped while in flow, held open while not, see place()
 
     // --- layout -------------------------------------------------------------
+    function headerBottom() {
+        return document.getElementById('head').getBoundingClientRect().bottom;
+    }
+
     // Everything visible in a tile (image and captions — the captions overflow
     // the grid cell, so the anchor's own box undersells it).
     function visualBox(el) {
         let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
-        for (const c of el.querySelectorAll('.image-item > *')) {
+        for (const c of el.querySelectorAll('img, span')) {
             const q = c.getBoundingClientRect();
             if (!q.width && !q.height) continue;
             l = Math.min(l, q.left); t = Math.min(t, q.top);
@@ -209,19 +212,17 @@
 
     // Home centre, size and free room on each side for every tile, read from the
     // grid while the tiles sit in it untransformed. In flow the numbers are in
-    // the gallery's layout space (scroll added back), so they hold as it
-    // scrolls; detached they're viewport coordinates.
+    // the page's layout space (scroll added back), so they hold as it scrolls;
+    // detached they're viewport coordinates.
     function measure(els) {
-        const ox = scroller ? scroller.scrollLeft : 0;
-        const oy = scroller ? scroller.scrollTop : 0;
+        const ox = scroller.scrollLeft, oy = scroller.scrollTop;
         const fx = inFlow ? ox : 0, fy = inFlow ? oy : 0;
         let top, bottom, left, right;
         if (inFlow) {
             const g = gridEl.getBoundingClientRect();
             top = g.top + fy; bottom = g.bottom + fy; left = g.left + fx; right = g.right + fx;
         } else {
-            const head = document.getElementById('head');
-            top = head ? head.getBoundingClientRect().bottom : 0;
+            top = headerBottom();
             bottom = window.innerHeight; left = 0; right = document.documentElement.clientWidth;
         }
         top += EDGE_PAD; bottom -= EDGE_PAD; left += EDGE_PAD; right -= EDGE_PAD;
@@ -236,7 +237,7 @@
                 vl: v.left + fx, vt: v.top + fy, vr: v.right + fx, vb: v.bottom + fy,   // visible box
                 up: v.top + fy - top, down: bottom - (v.bottom + fy),
                 lft: v.left + fx - left, rgt: right - (v.right + fx),
-                refX: ox, refY: oy,              // #grid scroll at measure, see transformFor()
+                refX: ox, refY: oy,              // page scroll at measure, see transformFor()
             };
         });
     }
@@ -260,8 +261,8 @@
     function transformFor(t, scX, scY) {
         // In flow the grid already places the tile, so the transform is a pure
         // offset. Detached it carries the absolute position too, and follows
-        // any scroll of the (normally still) gallery so the tile lands back in
-        // its own slot.
+        // any scroll of the (normally still) page so the tile lands back in its
+        // own slot.
         const x = inFlow ? t.sx : t.hx - t.w / 2 + t.sx - (scX - t.refX);
         const y = inFlow ? t.sy : t.hy - t.h / 2 + t.sy - (scY - t.refY);
         return 'translate(' + x + 'px,' + y + 'px) rotate(' + t.sa + 'rad)';
@@ -273,7 +274,11 @@
     // the anchors alone.
     function place(els, carry) {
         // Detaching only works when every tile is already on screen.
-        const fits = els.every(el => visualBox(el).bottom <= window.innerHeight);
+        const top = headerBottom();
+        const fits = els.every(el => {
+            const v = visualBox(el);
+            return v.top >= top && v.bottom <= window.innerHeight;
+        });
         inFlow = touchMQ.matches || !fits;
         const m = measure(els);
         env = fitEnv(m);
@@ -282,13 +287,16 @@
 
         if (inFlow) {
             // A transformed child still counts toward its scroll container's
-            // range, so without this #grid's scroll height would breathe with
+            // range, so without this the page's scroll height would breathe with
             // the waves under the reader's thumb. Clipping at the grid box pins
             // the range and keeps stray tiles out of the nav.
-            prevGridOverflow = gridEl.style.overflow;
             gridEl.style.overflow = 'hidden';
+        } else {
+            // Detached tiles leave the grid empty. Hold its height, so the page
+            // doesn't shrink (and its scroll position jump) while they're away.
+            gridEl.style.height = gridEl.offsetHeight + 'px';
         }
-        const scX = scroller ? scroller.scrollLeft : 0, scY = scroller ? scroller.scrollTop : 0;
+        const scX = scroller.scrollLeft, scY = scroller.scrollTop;
         for (const t of tiles) {
             const s = t.el.style;
             if (!inFlow) {
@@ -306,7 +314,8 @@
             for (const p of ['position', 'margin', 'left', 'top', 'width', 'height', 'z-index', 'will-change', 'transform'])
                 s.removeProperty(p);
         }
-        if (inFlow && gridEl) gridEl.style.overflow = prevGridOverflow;
+        gridEl.style.removeProperty('overflow');
+        gridEl.style.removeProperty('height');
     }
 
     // --- enable / disable ---------------------------------------------------
@@ -315,10 +324,9 @@
         if (control) control.classList.add('waves');
         if (running) return;             // caught mid ease-out: just turn back around
 
-        const els = Array.from(document.querySelectorAll('#test > a'));
+        const els = Array.from(document.querySelectorAll('#gallery > a'));
         if (!els.length) return;
-        scroller = document.getElementById('grid');
-        gridEl = document.getElementById('test');
+        gridEl = document.getElementById('gallery');
         place(els, null);
 
         Object.assign(sea, state);       // fading in from still water anyway
@@ -361,7 +369,7 @@
         unplace();
         place(els, carry);
         if (wasFlow || inFlow) return;
-        const scX = scroller ? scroller.scrollLeft : 0, scY = scroller ? scroller.scrollTop : 0;
+        const scX = scroller.scrollLeft, scY = scroller.scrollTop;
         tiles.forEach((t, i) => {
             t.sx += was[i].x - (t.hx - t.w / 2);
             t.sy += was[i].y - (t.hy - t.h / 2);
@@ -448,7 +456,7 @@
         const level = smoothstep(fade);
         const kp = 1 - Math.exp(-dt / TAU_POS); // per-frame easing factors
         const ka = 1 - Math.exp(-dt / TAU_ANG);
-        const scX = scroller ? scroller.scrollLeft : 0, scY = scroller ? scroller.scrollTop : 0;
+        const scX = scroller.scrollLeft, scY = scroller.scrollTop;
 
         for (const tile of tiles) {
             const d = displace(tile.hx, tile.hy);
@@ -485,8 +493,8 @@
         if (!wantOn) return;
         if (e.target.closest && e.target.closest('#sim-control')) return; // let the menu work
         // Ripples are seeded in the same space as the field they perturb.
-        const ox = inFlow && scroller ? scroller.scrollLeft : 0;
-        const oy = inFlow && scroller ? scroller.scrollTop : 0;
+        const ox = inFlow ? scroller.scrollLeft : 0;
+        const oy = inFlow ? scroller.scrollTop : 0;
         ripples.push({ x: e.clientX + ox, y: e.clientY + oy, t0: clock });
         if (ripples.length > MAX_RIPPLES) ripples.shift();
         // No preventDefault: a clean click on a tile still opens its project page.
@@ -533,12 +541,10 @@
     // --- sea-state menu -----------------------------------------------------
     if (stateMenu) {
         stateMenu.addEventListener('click', (e) => {
-            const choice = e.target.closest('a[data-w]');
+            const choice = e.target.closest('button[data-w]');
             if (!choice) return;
-            e.preventDefault();
             state = STATES[choice.dataset.w] || STATES.swell;
-            stateMenu.querySelectorAll('a').forEach(a => a.classList.remove('active'));
-            choice.classList.add('active');
+            for (const b of stateMenu.querySelectorAll('button')) b.setAttribute('aria-pressed', b === choice);
         });
     }
 

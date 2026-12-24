@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://arbitraryurl.net/pages/reason.html">
+    <link rel="icon" href="../favicon.ico">
     <link rel="stylesheet" href="../styles/style.css">
-    <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico">
+    <script src="../scripts/main.js" defer></script>
     <title>S. Podophyllum — Daniel Vadasz</title>
     <meta name="description" content="Table lamp modified to &quot;blink out&quot; the bitstream of Kant's &quot;Critique of Pure Reason.&quot;">
     <meta property="og:type" content="website">
@@ -19,38 +21,40 @@
     <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+    <header class="header" id="head">
+        <nav class="site-nav" aria-label="Site">
+            <a href="about.html">[About]</a>&nbsp;&nbsp;<a href="../index.html">[Home]</a>
+        </nav>
+    </header>
 
-<div class="container">
-    <div class="header" id ="head">
-        <p2>
-            <a href = "about.html">[About]</a>&nbsp;&nbsp;<a href = "../index.html">[Home]</a>
-        </p2>
-    </div>
-    <div class="proj_body" id = "proj_body_mobile">
-        <div class="sidebar"></div>
-        <div class="content" id = "proj_content">
-            <div style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/457614710?badge=0&amp;autopause=0&amp;quality_selector=1&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="S. Podophyllum Receives the Critique of Pure Reason"></iframe></div>
-            <div class = "bodyImage">
+    <main class="project">
+        <div class="photos">
+            <a class="video" href="https://player.vimeo.com/video/457614710?badge=0&amp;autopause=0&amp;quality_selector=1&amp;player_id=0&amp;app_id=58479&amp;dnt=1&amp;autoplay=1">
+                <picture>
+                    <source type="image/avif" srcset="../images/reason/video-1080.avif 1080w, ../images/reason/video-1920.avif 1920w" sizes="(max-width: 799px) calc(100vw - 40px), calc(50vw - 40px)">
+                    <img src="../images/reason/video.jpg" width="1920" height="1080" fetchpriority="high" alt="S. Podophyllum Receives the Critique of Pure Reason (video)">
+                </picture>
+                <span>[play via Vimeo]</span>
+            </a>
+            <picture>
+                <source type="image/avif" srcset="../images/reason/reason-1080.avif 1080w, ../images/reason/reason-1620.avif 1620w" sizes="(max-width: 799px) calc(100vw - 40px), calc(50vw - 40px)">
                 <img src="../images/reason/reason.jpg" width="1620" height="1080" alt="S. podophyllum in a pot on a small wooden table, lit by a clamp-on desk lamp in a dark room">
-            </div>
-
+            </picture>
         </div>
-        <div class="text" id = "text_module">
-            <i>S. Podophyllum Receives the "Critique of Pure Reason"</i><br>
-            2020<br>
-            Plant, desk lamp, microcontroller<br>
-            30 x 30 x 30 cm<br>
-            <br>
-            Table lamp modified to "blink out" the bitstream of Kant's "Critique of Pure Reason." Each character of the original text is transmitted to S. podophyllum as a series of light/dark flashes, e.g.:<br><br>
 
-            H ↣ 01001000 ↣ Off/On/Off/Off/On/Off/Off/Off<br><br>
-
-            The process is repeated indefinitely. Over time, the information of the book is woven into S. podophyllum as its sole source of energy. <br><br>
+        <div class="text">
+            <h1>S. Podophyllum Receives the "Critique of Pure Reason"</h1>
+            <p>
+                2020<br>
+                Plant, desk lamp, microcontroller<br>
+                30 x 30 x 30 cm
+            </p>
+            <p>Table lamp modified to "blink out" the bitstream of Kant's "Critique of Pure Reason." Each character of the original text is transmitted to S. podophyllum as a series of light/dark flashes, e.g.:</p>
+            <p>H ↣ 01001000 ↣ Off/On/Off/Off/On/Off/Off/Off</p>
+            <p>The process is repeated indefinitely. Over time, the information of the book is woven into S. podophyllum as its sole source of energy.</p>
         </div>
-    </div>
-</div>
+    </main>
 
-<script src="../scripts/main.js"></script>
+    <footer class="footer"><a href="privacy.html">[Privacy]</a></footer>
 </body>
-
 </html>
