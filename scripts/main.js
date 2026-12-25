@@ -4,6 +4,7 @@
     // The works, newest first: page name and title, in the same order as the
     // tiles in index.html.
     const works = [
+        ['darkcurrent', 'Dark Current'],
         ['grassland', 'Remanence of a Grassland'],
         ['teeth', 'I Often Dream Of My Teeth Falling Out'],
         ['pollen', 'Electrostatic Pollen'],
@@ -85,7 +86,8 @@
             if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;   // new tab, download...
             e.preventDefault();
             const player = document.createElement('iframe');
-            player.className = 'video';
+            player.className = still.className;
+            player.style.aspectRatio = still.style.aspectRatio;
             player.src = still.href;
             player.title = still.querySelector('img').alt;
             player.allow = 'autoplay; fullscreen; picture-in-picture';

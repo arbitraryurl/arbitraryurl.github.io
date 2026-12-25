@@ -238,13 +238,23 @@ a {
 }
 
 /* Videos start as a still with a play label. main.js swaps in the Vimeo player,
-   at the same size, once it's clicked. */
+   at the same size, once it's clicked. They're 16:9 unless the link has its own
+   aspect-ratio. */
 .video {
     position: relative;
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
     border: 0;
+}
+
+/* One filmed upright: as wide as the column on a phone, and elsewhere only as
+   tall as the window has room for, so all of it is in view. */
+.video.tall {
+    justify-self: center;
+    width: min(100%, (100vh - var(--bar) - 40px) * 9 / 16);
+    width: min(100%, (100dvh - var(--bar) - 40px) * 9 / 16);
+    aspect-ratio: 9 / 16;
 }
 
 a.video {
