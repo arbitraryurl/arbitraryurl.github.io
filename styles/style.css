@@ -79,8 +79,8 @@ a {
     margin-left: auto;
 }
 
-/* Footer: one small link at the bottom left of every page. It sits in space the
-   pages leave empty anyway, so it takes up no room of its own. */
+/* Footer: one small link at the bottom left of the home and about pages. It
+   sits in space they leave empty anyway, so it takes up no room of its own. */
 .footer {
     position: absolute;
     bottom: 0;
